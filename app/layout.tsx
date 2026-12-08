@@ -1,6 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Cormorant_Garamond, Inter, Italiana } from 'next/font/google'
+import localFont from 'next/font/local'
 import Script from 'next/script'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
@@ -9,27 +9,36 @@ import { localBusinessJsonLd, OG_IMAGE, SITE_URL, webSiteJsonLd } from '@/lib/se
 import { SITE } from '@/lib/site'
 import './globals.css'
 
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['300', '400', '500'],
+/* Fonts are self-hosted (latin subset files from Google Fonts in app/fonts)
+ * because next/font/google fails to compile in Next 16.3's dev preview. */
+const cormorant = localFont({
+  src: './fonts/cormorant-garamond.woff2',
+  weight: '300 500',
+  style: 'normal',
   variable: '--font-cormorant',
   display: 'swap',
+  fallback: ['Georgia', 'serif'],
 })
 
-const inter = Inter({
-  subsets: ['latin'],
+const inter = localFont({
+  src: './fonts/inter.woff2',
+  weight: '100 900',
+  style: 'normal',
   variable: '--font-inter',
   display: 'swap',
+  fallback: ['system-ui', 'sans-serif'],
 })
 
 /* The wordmark face. Italiana — a thin deco display serif with contrast in
  * the curves — letter-spaced and uppercased, is the logo's own typeface
  * (distinct from the Cormorant serif used for page headings). */
-const italiana = Italiana({
-  subsets: ['latin'],
+const italiana = localFont({
+  src: './fonts/italiana.woff2',
   weight: '400',
+  style: 'normal',
   variable: '--font-italiana',
   display: 'swap',
+  fallback: ['Georgia', 'serif'],
 })
 
 /* Title is 53 characters and leads with the primary keyword ("Yoga Studio ...
